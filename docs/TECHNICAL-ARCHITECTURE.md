@@ -1,0 +1,3 @@
+# WelderAI — Arquitetura técnica
+
+Next.js com TypeScript e exportação estática; CSS responsivo; conteúdo JSON tipado; busca local por aliases PT/EN; recomendações determinísticas por pré-requisitos; progresso opcional localStorage. Sem login, banco, API generativa ou segredos no cliente. GitHub para versionamento. Vercel candidata à hospedagem, sujeita à elegibilidade do plano e autorização de qualquer custo. Validação editorial obrigatória antes de publicar aulas. Testes de busca, navegação, acessibilidade e build. Marca WelderAI; repositório histórico neri-compass. Nenhum dado interno do banco.
