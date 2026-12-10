@@ -1,0 +1,18 @@
+'use client';
+import {useState} from 'react';
+const topics=[
+['CRM','Gestão de relacionamento com clientes','Fundamentos'],
+['Salesforce','Plataforma e organização (Org)','Fundamentos'],
+['Objetos, registros e campos','Objects, records, fields','Modelo de dados'],
+['Relacionamentos','Lookup e master-detail','Modelo de dados'],
+['Accounts e Contacts','Contas e contatos','Negócios'],
+['Leads e Opportunities','Prospecção e oportunidades','Negócios'],
+['Reports e Dashboards','Relatórios e painéis','Analytics'],
+['Segurança e permissões','Profiles, permission sets, sharing','Segurança'],
+['Flow','Automação declarativa','Automação'],
+['Platform Foundations','Certificação inicial','Certificações']];
+const normalize=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+export default function Home(){
+const [q,Q]=useState('');const [cat,C]=useState('Todos');const [selected,S]=useState<number|null>(null);
+const filtered=topics.map((t,i)=>({t,i})).filter(({t})=>(cat==='Todos'||t[2]===cat)&&normalize(t.join(' ')).includes(normalize(q)));
+return <><header><a href="./" className="brand">Welder<span>AI</span></a><small>Salesforce • Aprendizado guiado</small></header><main><section className="hero"><p className="eyebrow">CONHECIMENTO CONECTADO</p><h1>A inteligência que guia seu aprendizado.</h1><p>Explore Salesforce no seu ritmo. Descubra conceitos e encontre seu próximo passo.</p><label htmlFor="search">O que você quer aprender?</label><input id="search" value={q} onChange={e=>{Q(e.target.value);S(null)}} placeholder="Ex.: Flow, CRM, oportunidades..."/><button onClick={()=>{Q('');C('Todos');S(0)}}>Começar do zero →</button></section><p className="notice">Prévia em desenvolvimento • Conteúdo educacional em revisão. Recomendações por regras, sem IA generativa.</p><nav aria-label="Categorias">{['Todos',...new Set(topics.map(t=>t[2]))].map(c=><button key={c} aria-pressed={cat===c} onClick={()=>{C(c);S(null)}}>{c}</button>)}</nav><h2>Explore o conhecimento</h2><div className="grid">{filtered.map(({t,i})=><button className="topic" key={i} onClick={()=>S(i)}><small>{t[2]}</small><strong>{t[0]}</strong><span>{t[1]}</span></button>)}</div>{!filtered.length&&<p>Nenhum conceito encontrado.</p>}{selected!==null&&<section className="detail" aria-live="polite"><h2>{topics[selected][0]}</h2><p>{topics[selected][1]}</p><p>A aula completa está em revisão editorial.</p><a href="https://trailhead.salesforce.com/" target="_blank" rel="noreferrer">Explorar documentação oficial</a><div><button onClick={()=>S((selected+1)%topics.length)}>Próximo conceito →</button><button onClick={()=>S(null)}>Fechar</button></div></section>}</main><footer>WelderAI • By Welder Neri • Projeto independente, sem vínculo oficial com Salesforce.</footer></>}
